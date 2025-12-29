@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajay Kanavallimath | Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Custom Animations */
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob { animation: blob 7s infinite; }
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            will-change: opacity, visibility;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Modal Animation */
+        #share-modal {
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+        #share-modal.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #share-modal:not(.hidden) {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 selection:bg-indigo-100 overflow-x-hidden relative">
+
+    <!-- SHARE MODAL -->
+    <div id="share-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-sm relative transform transition-all scale-100">
+            <button id="close-modal" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Share Portfolio</h3>
+            <p class="text-slate-500 text-sm mb-6">Share Ajay's work with your network.</p>
+            
+            <div class="space-y-3">
+                <!-- WhatsApp Share -->
+                <button id="share-whatsapp" class="w-full flex items-center justify-center px-4 py-3 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-xl font-bold transition-all transform hover:-translate-y-0.5 shadow-md">
+                    <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    Share on WhatsApp
+                </button>
+                
+                <!-- Copy Link -->
+                <button id="copy-link" class="w-full flex items-center justify-center px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold transition-all border border-slate-200">
+                    <svg id="copy-icon" class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                    <span id="copy-text">Copy Link</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-300 py-5 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:bg-indigo-700 transition-colors transform group-hover:rotate-12 duration-300">
+                        AK
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-slate-800">
+                        Ajay<span class="text-indigo-600">.Dev</span>
+                    </span>
+                </a>
+
+                <div class="flex items-center gap-4">
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#about" class="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors">About</a>
+                        <a href="#skills" class="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors">Skills</a>
+                        <a href="#certificates" class="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors">Certificates</a>
+                        <a href="#journey" class="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors">Journey</a>
+                        <a href="#contact" class="px-6 py-2.5 bg-slate-900 text-white text-sm font-bold rounded-full hover:bg-slate-800 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5">Hire Me</a>
+                    </div>
+
+                    <!-- Share Button (Visible on all screens) -->
+                    <button id="open-share-btn" class="p-2.5 bg-white text-indigo-600 rounded-xl shadow-md border border-indigo-100 hover:shadow-lg hover:bg-indigo-50 transition-all" title="Share Portfolio">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white border-b border-slate-100 shadow-xl">
+            <div class="px-6 py-8 space-y-4 flex flex-col">
+                <a href="#about" class="mobile-link text-lg font-medium text-slate-800">About</a>
+                <a href="#skills" class="mobile-link text-lg font-medium text-slate-800">Skills</a>
+                <a href="#certificates" class="mobile-link text-lg font-medium text-slate-800">Certificates</a>
+                <a href="#journey" class="mobile-link text-lg font-medium text-slate-800">Journey</a>
+                <a href="#contact" class="mobile-link text-blue-600 font-bold">Contact Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="about" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
+        <!-- Animated Blobs -->
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-100 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob animation-delay-2000"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+                <div class="lg:w-3/5 text-center lg:text-left fade-in-section">
+                    
+                    <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold text-slate-900 tracking-tight leading-[1.1] mb-6">
+                        Ajay <br/>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-600">
+                            Kanavallimath
+                        </span>
+                    </h1>
+
+                    <p class="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        I am a passionate developer crafting the digital world. With a strong foundation in Full Stack technologies and Backend logic, I transform complex problems into elegant, user-friendly solutions.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="https://www.linkedin.com/in/ajay-kanavallimath-89126a38b" target="_blank" class="flex items-center justify-center px-8 py-4 bg-[#0A66C2] text-white rounded-xl font-bold shadow-lg hover:bg-[#004182] hover:-translate-y-1 transition-all">
+                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                            LinkedIn
+                        </a>
+                        <a href="https://github.com/ajaykanavallimath-code" target="_blank" class="flex items-center justify-center px-8 py-4 bg-[#1F2937] text-white rounded-xl font-bold shadow-lg hover:bg-black hover:-translate-y-1 transition-all">
+                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Visual -->
+                <div class="lg:w-2/5 flex justify-center fade-in-section" style="transition-delay: 200ms;">
+                    <div class="relative w-72 h-72 md:w-96 md:h-96 group">
+                        <div class="absolute inset-0 border-2 border-indigo-100 rounded-full scale-110 group-hover:scale-125 transition-transform duration-700"></div>
+                        <div class="absolute inset-0 border-2 border-dashed border-indigo-200 rounded-full scale-125 group-hover:rotate-180 transition-transform duration-[20s] linear"></div>
+                        <div class="absolute inset-0 bg-gradient-to-tr from-indigo-600 to-blue-500 rounded-full shadow-2xl opacity-10 blur-xl"></div>
+                        
+                        <!-- Profile Image Container -->
+                        <div class="absolute inset-0 bg-white rounded-full shadow-xl overflow-hidden flex items-center justify-center border-4 border-white z-10">
+                            <!-- Add your image here if you want: <img src="your-photo.jpg" class="w-full h-full object-cover"> -->
+                            <div class="text-center p-8 bg-slate-50 w-full h-full flex flex-col items-center justify-center group-hover:bg-indigo-50 transition-colors duration-500">
+                                <span class="text-6xl mb-2 grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-110">👨‍💻</span>
+                                <p class="text-slate-400 text-xs font-bold uppercase tracking-widest mt-2 group-hover:text-indigo-600 transition-colors">Ajay Kanavallimath</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="py-12 bg-slate-900 border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 fade-in-section">
+            <p class="text-center text-slate-400 text-sm font-bold uppercase tracking-widest mb-8">Technical Expertise</p>
+            <div class="flex flex-wrap justify-center gap-8 md:gap-16">
+                <!-- Skill Items -->
+                <div class="flex flex-col items-center group cursor-default transition-all duration-300 hover:-translate-y-2">
+                    <div class="p-4 bg-slate-800 rounded-2xl mb-3 text-indigo-400 group-hover:text-white group-hover:bg-indigo-600 transition-colors duration-300">
+                        <!-- HTML Icon -->
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    </div>
+                    <span class="text-slate-300 font-bold text-sm">HTML5</span>
+                </div>
+                
+                <div class="flex flex-col items-center group cursor-default transition-all duration-300 hover:-translate-y-2">
+                    <div class="p-4 bg-slate-800 rounded-2xl mb-3 text-indigo-400 group-hover:text-white group-hover:bg-indigo-600 transition-colors duration-300">
+                        <!-- CSS Icon -->
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path></svg>
+                    </div>
+                    <span class="text-slate-300 font-bold text-sm">CSS3</span>
+                </div>
+
+                <div class="flex flex-col items-center group cursor-default transition-all duration-300 hover:-translate-y-2">
+                    <div class="p-4 bg-slate-800 rounded-2xl mb-3 text-indigo-400 group-hover:text-white group-hover:bg-indigo-600 transition-colors duration-300">
+                        <!-- Python Icon -->
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <span class="text-slate-300 font-bold text-sm">Python</span>
+                </div>
+
+                <div class="flex flex-col items-center group cursor-default transition-all duration-300 hover:-translate-y-2">
+                    <div class="p-4 bg-slate-800 rounded-2xl mb-3 text-indigo-400 group-hover:text-white group-hover:bg-indigo-600 transition-colors duration-300">
+                        <!-- DB Icon -->
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+                    </div>
+                    <span class="text-slate-300 font-bold text-sm">SQL / DB</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATES SECTION -->
+    <section id="certificates" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6">Verified Certifications</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-lg">
+                    Official credentials earned through rigorous training and project-based learning at NxtWave Academy.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Card 1 -->
+                <div class="fade-in-section bg-white rounded-3xl p-8 shadow-sm border border-slate-100 hover:shadow-2xl hover:border-indigo-100 transition-all duration-500 hover:-translate-y-2 group">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 bg-indigo-50 text-indigo-600 rounded-2xl group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold text-indigo-600 uppercase tracking-wider mb-1">NxtWave / CCBP 4.0</span>
+                                <h3 class="text-xl font-bold text-slate-900 leading-tight">Introduction to Databases</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Mastered SQL fundamentals and complex queries for data management.</p>
+                    <div class="flex items-center justify-between pt-6 border-t border-slate-50">
+                        <div class="flex gap-2">
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-md">SQL</span>
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-md">Backend</span>
+                        </div>
+                        <a href="https://certificates.ccbp.in/academy/introduction-to-databases?id=OFAWNLRAZH" target="_blank" class="inline-flex items-center text-sm font-bold text-slate-400 hover:text-indigo-600 transition-colors">
+                            Verify <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="fade-in-section bg-white rounded-3xl p-8 shadow-sm border border-slate-100 hover:shadow-2xl hover:border-indigo-100 transition-all duration-500 hover:-translate-y-2 group" style="transition-delay: 100ms;">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 bg-indigo-50 text-indigo-600 rounded-2xl group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path></svg>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold text-indigo-600 uppercase tracking-wider mb-1">NxtWave / CCBP 4.0</span>
+                                <h3 class="text-xl font-bold text-slate-900 leading-tight">Responsive Web Design</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Building adaptive layouts that work seamlessly on mobile and desktop.</p>
+                    <div class="flex items-center justify-between pt-6 border-t border-slate-50">
+                        <div class="flex gap-2">
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-md">Bootstrap</span>
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-md">Flexbox</span>
+                        </div>
+                        <a href="https://certificates.ccbp.in/academy/build-your-own-responsive-website?id=XVGSAOHRXH" target="_blank" class="inline-flex items-center text-sm font-bold text-slate-400 hover:text-indigo-600 transition-colors">
+                            Verify <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="fade-in-section bg-white rounded-3xl p-8 shadow-sm border border-slate-100 hover:shadow-2xl hover:border-indigo-100 transition-all duration-500 hover:-translate-y-2 group">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 bg-indigo-50 text-indigo-600 rounded-2xl group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold text-indigo-600 uppercase tracking-wider mb-1">NxtWave / CCBP 4.0</span>
+                                <h3 class="text-xl font-bold text-slate-900 leading-tight">Static Website Development</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Constructing semantic, accessible, and structured web pages from scratch.</p>
+                    <div class="flex items-center justify-between pt-6 border-t border-slate-50">
+                        <div class="flex gap-2">
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-md">HTML5</span>
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-md">CSS3</span>
+                        </div>
+                        <a href="https://certificates.ccbp.in/academy/static-website?id=RXEHYPMMVG" target="_blank" class="inline-flex items-center text-sm font-bold text-slate-400 hover:text-indigo-600 transition-colors">
+                            Verify <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="fade-in-section bg-white rounded-3xl p-8 shadow-sm border border-slate-100 hover:shadow-2xl hover:border-indigo-100 transition-all duration-500 hover:-translate-y-2 group" style="transition-delay: 100ms;">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 bg-indigo-50 text-indigo-600 rounded-2xl group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold text-indigo-600 uppercase tracking-wider mb-1">NxtWave / CCBP 4.0</span>
+                                <h3 class="text-xl font-bold text-slate-900 leading-tight">XPM 4.0 Fundamentals</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Exponential Performance Mindset: Goal setting, integrity, and personal identity.</p>
+                    <div class="flex items-center justify-between pt-6 border-t border-slate-50">
+                        <div class="flex gap-2">
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-bold rounded-md">Growth</span>
+                        </div>
+                        <a href="https://certificates.ccbp.in/academy/xpm-4-0-fundamentals?id=JPHCAOULZA" target="_blank" class="inline-flex items-center text-sm font-bold text-slate-400 hover:text-indigo-600 transition-colors">
+                            Verify <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- JOURNEY SECTION -->
+    <section id="journey" class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4">My Journey</h2>
+                <p class="text-slate-500 font-medium">From Logic to Creation: My current learning path.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- DSA Card -->
+                <div class="fade-in-section h-full bg-gradient-to-br from-indigo-900 to-slate-900 rounded-[2rem] p-8 md:p-10 text-white shadow-2xl hover:shadow-indigo-900/50 transition-all duration-500 hover:-translate-y-2">
+                    <div class="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-xl flex items-center justify-center mb-6 border border-white/10">
+                        <svg class="w-6 h-6 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Data Structures & Algorithms</h3>
+                    <p class="text-indigo-100 leading-relaxed mb-6">Mastering the art of efficient problem solving. Deep diving into Stacks, Queues, Trees, and Algorithmic complexity.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-sm text-indigo-200"><svg class="w-4 h-4 mr-2 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> Python Logic</li>
+                        <li class="flex items-center text-sm text-indigo-200"><svg class="w-4 h-4 mr-2 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> Optimized Solutions</li>
+                    </ul>
+                </div>
+
+                <!-- Full Stack Card -->
+                <div class="fade-in-section h-full bg-gradient-to-br from-blue-50 to-indigo-50 rounded-[2rem] p-8 md:p-10 border border-indigo-100 hover:border-indigo-200 transition-all duration-500 hover:-translate-y-2" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4">Full Stack Foundation</h3>
+                    <p class="text-slate-600 leading-relaxed mb-6">Building the modern web. Connecting intuitive front-end interfaces with powerful back-end logic.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-white border border-indigo-100 rounded-lg text-indigo-700 text-sm font-bold shadow-sm">JavaScript</span>
+                        <span class="px-3 py-1.5 bg-white border border-indigo-100 rounded-lg text-indigo-700 text-sm font-bold shadow-sm">React.js</span>
+                        <span class="px-3 py-1.5 bg-white border border-indigo-100 rounded-lg text-indigo-700 text-sm font-bold shadow-sm">Node.js</span>
+                        <span class="px-3 py-1.5 bg-white border border-indigo-100 rounded-lg text-indigo-700 text-sm font-bold shadow-sm">Git</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4 text-center fade-in-section">
+            <div class="bg-white rounded-[2.5rem] p-10 md:p-16 shadow-2xl shadow-indigo-100 border border-slate-100 relative overflow-hidden">
+                <div class="absolute -top-24 -left-24 w-64 h-64 bg-indigo-100 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob"></div>
+                <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-pink-100 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-2000"></div>
+
+                <div class="relative z-10">
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6">Let's Work Together</h2>
+                    <p class="text-lg text-slate-500 mb-10 max-w-lg mx-auto">Have a project in mind or want to discuss the latest in tech? I'm just one click away.</p>
+                    
+                    <div class="flex flex-col items-center gap-6">
+                        <a href="mailto:ajaykanavallimath2005@gmail.com" class="inline-flex items-center px-10 py-5 bg-indigo-600 text-white rounded-2xl font-bold text-xl shadow-xl shadow-indigo-200 hover:bg-indigo-700 hover:scale-105 transition-all duration-300">
+                            <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            Say Hello
+                        </a>
+                        <div class="flex flex-col items-center">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Or copy email manually</span>
+                            <code class="px-4 py-2 bg-slate-100 text-slate-600 rounded-lg text-sm font-mono select-all border border-slate-200">ajaykanavallimath2005@gmail.com</code>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 pt-10 border-t border-slate-100 flex justify-center space-x-8">
+                        <a href="https://www.linkedin.com/in/ajay-kanavallimath-89126a38b" target="_blank" class="p-3 rounded-full bg-slate-50 text-slate-400 hover:bg-[#0A66C2] hover:text-white transition-all">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                        <a href="https://github.com/ajaykanavallimath-code" target="_blank" class="p-3 rounded-full bg-slate-50 text-slate-400 hover:bg-[#1F2937] hover:text-white transition-all">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 py-8 border-t border-slate-800 text-center">
+        <p class="text-slate-500 text-sm font-medium">Designed & Built by <span class="text-indigo-400">Ajay Kanavallimath</span></p>
+        <p class="text-slate-600 text-xs mt-2">© 2025 All rights reserved.</p>
+    </footer>
+
+    <!-- INTERACTIVITY SCRIPT -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-lg');
+            } else {
+                nav.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-lg');
+            }
+        });
+
+        // Fade in animation on scroll
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // --- SHARE MODAL LOGIC ---
+        const openShareBtn = document.getElementById('open-share-btn');
+        const shareModal = document.getElementById('share-modal');
+        const closeModal = document.getElementById('close-modal');
+        const shareWhatsapp = document.getElementById('share-whatsapp');
+        const copyLinkBtn = document.getElementById('copy-link');
+        const copyText = document.getElementById('copy-text');
+
+        // Open Modal
+        openShareBtn.addEventListener('click', () => {
+            shareModal.classList.remove('hidden');
+        });
+
+        // Close Modal
+        closeModal.addEventListener('click', () => {
+            shareModal.classList.add('hidden');
+        });
+
+        // Close when clicking outside
+        shareModal.addEventListener('click', (e) => {
+            if (e.target === shareModal) {
+                shareModal.classList.add('hidden');
+            }
+        });
+
+        // WhatsApp Share
+        shareWhatsapp.addEventListener('click', () => {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent("Check out Ajay's Portfolio! 🚀");
+            window.open(`https://wa.me/?text=${text}%20${url}`, '_blank');
+        });
+
+        // Copy Link
+        copyLinkBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                const originalText = copyText.innerText;
+                copyText.innerText = "Copied!";
+                copyLinkBtn.classList.add('bg-green-100', 'text-green-700');
+                
+                setTimeout(() => {
+                    copyText.innerText = originalText;
+                    copyLinkBtn.classList.remove('bg-green-100', 'text-green-700');
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
